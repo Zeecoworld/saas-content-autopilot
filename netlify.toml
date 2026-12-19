@@ -1,0 +1,26 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[edge_functions]]
+  path = "/og-image"
+  function = "og-image"
+
+# Cron schedules are also declared in each function file (export const config).
+# curate-and-draft: weekdays 09:00 UTC. publish-scheduled: every 15 minutes.
+# sync-analytics: weekly, Mondays 06:00 UTC (closed-loop feedback engine).
+[functions."curate-and-draft"]
+  schedule = "0 9 * * 1-5"
+
+[functions."publish-scheduled"]
+  schedule = "*/15 * * * *"
+
+[functions."sync-analytics"]
+  schedule = "0 6 * * 1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

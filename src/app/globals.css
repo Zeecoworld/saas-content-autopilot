@@ -1,0 +1,101 @@
+/* Direction. Product: a review queue where a SaaS owner checks AI-written posts, images and video scripts, then approves them.
+ * Character: calm, exact, editorial. World: an editor's proof desk. Moments: each draft's carousel and video preview carry the
+ * color; the chrome stays quiet. Signature: a small status dot on every draft, like a proof mark, with figures in mono.
+ * One neutral ramp (graphite), three text roles, one accent (Google blue). Approach from the unslop skill by @heydamir (CC BY 4.0). */
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa; --card: #ffffff; --raised: #f4f4f5;
+  --text: #171717; --text-2: #525252; --text-3: #6b6b6b;
+  --line: color-mix(in srgb, var(--text) 9%, transparent);
+  --accent: #1a73e8; --accent-hover: #1765cc; --on-accent: #ffffff;
+  --ok: #16a34a; --warn: #b45309; --bad: #dc2626;
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, .05);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: Roboto, "Google Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* Display type: TikTok Sans first, then Proxima Nova. Nothing is bundled or downloaded (see README "Fonts"). */
+  --font-display: "TikTok Sans", "TikTokSans", "Proxima Nova", Roboto, "Google Sans", system-ui, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141415; --card: #19191b; --raised: #232325;
+    --text: #ededed; --text-2: #a1a1a6; --text-3: #85858b;
+    --line: color-mix(in srgb, var(--text) 8%, transparent);
+    --accent: #8ab4f8; --accent-hover: #a3c4fa; --on-accent: #0f1b2e;
+    --ok: #4cc38a; --warn: #e0a24a; --bad: #e5484d; --shadow-s: none;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font: 400 15px/22px var(--font); color: var(--text); background: var(--bg); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand { font-family: var(--font-display); font-weight: 500; margin: 0; }
+h1 { font-size: 32px; line-height: 36px; letter-spacing: -.01em; }
+h2 { font-size: 20px; line-height: 28px; margin: 40px 0 12px; }
+.card > h2:first-child, .card > h3:first-child { margin-top: 0; }
+h3 { font-size: 16px; line-height: 24px; margin: 0 0 4px; }
+a { color: var(--accent); text-decoration: none; transition: color 140ms var(--ease); }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code { font: 400 13px var(--mono); background: var(--raised); padding: 1px 6px; border-radius: 4px; }
+main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; animation: rise 320ms var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.app-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.app-header-inner { max-width: 1200px; margin: 0 auto; height: 56px; padding: 0 24px; display: flex; align-items: center; gap: 24px; }
+.brand { font-size: 17px; line-height: 1; font-weight: 600; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.app-header nav, .app-footer nav { display: flex; gap: 4px; margin-left: auto; }
+.app-header nav a, .app-footer nav a { color: var(--text-2); font-size: 14px; padding: 6px 12px; border-radius: 8px; transition: background-color 140ms var(--ease), color 140ms var(--ease); }
+.app-header nav a:hover, .app-footer nav a:hover { background: var(--raised); color: var(--text); text-decoration: none; }
+.app-footer { border-top: 1px solid var(--line); }
+.app-footer-inner { max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; color: var(--text-3); font-size: 13px; line-height: 20px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 16px 0; box-shadow: var(--shadow-s); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+label { display: block; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-2); margin: 16px 0 4px; }
+input, textarea, select { width: 100%; background: var(--raised); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-height: 36px; font: inherit; transition: border-color 140ms var(--ease), background-color 140ms var(--ease); }
+input:hover, textarea:hover, select:hover { border-color: color-mix(in srgb, var(--text) 20%, transparent); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--card); }
+input[type="color"] { padding: 4px; height: 36px; cursor: pointer; }
+textarea { min-height: 112px; resize: vertical; }
+
+button { font: 500 14px/20px var(--font); background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; height: 36px; padding: 0 16px; margin: 8px 8px 8px 0; cursor: pointer; transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease), opacity 140ms var(--ease); }
+button:hover { background: var(--accent-hover); }
+button:active { transform: scale(.98); }
+button.secondary { background: var(--raised); color: var(--text); border: 1px solid var(--line); }
+button.secondary:hover { background: color-mix(in srgb, var(--text) 8%, var(--raised)); }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Status is a dot and a word: the one repeated signature. */
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--text-2); text-transform: capitalize; }
+.badge + .badge { margin-left: 16px; }
+/* the dot is reserved for status: draft state and the text source */
+.status::before, .badge-gemini::before, .badge-mock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+.status-approved::before, .status-published::before, .badge-gemini::before { background: var(--ok); }
+.status-pending_approval::before, .status-partial_failed::before, .badge-mock::before { background: var(--warn); }
+.status-failed::before { background: var(--bad); }
+.muted { color: var(--text-3); font-size: 13px; line-height: 20px; }
+main > .muted:first-of-type { color: var(--text-2); font-size: 16px; line-height: 24px; max-width: 72ch; margin: 8px 0 0; }
+.error { color: var(--bad); white-space: pre-wrap; }
+.success { color: var(--ok); }
+.score { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--text); margin-right: 8px; }
+.results { list-style: none; padding: 0; display: grid; gap: 4px; margin: 8px 0; }
+.results li { background: var(--raised); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.results li > * + * { margin-left: 8px; }
+ul { padding-left: 20px; } li { margin: 4px 0; }
+details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 500; }
+img.preview, video.preview { width: 100%; max-width: 440px; border-radius: 12px; border: 1px solid var(--line); }
+.beats { list-style: none; padding: 0; margin: 0 0 8px; border-top: 1px solid var(--line); }
+.beats li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.beats .time { font: 500 13px/22px var(--mono); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.beats p { margin: 0 0 4px; }
+.beats .onscreen { font-weight: 500; }
+pre { overflow: auto; background: var(--raised); padding: 16px; border-radius: 8px; font: 400 12px/20px var(--mono); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; margin: 4px 8px 4px 0; padding: 4px 12px; min-height: 32px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 400; color: var(--text); cursor: pointer; text-transform: capitalize; transition: background-color 140ms var(--ease); }
+.toggle:hover { background: var(--raised); }
+.toggle input { width: auto; min-height: 0; accent-color: var(--accent); }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; } .card { padding: 16px; } h1 { font-size: 28px; line-height: 32px; } .app-header-inner { padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
